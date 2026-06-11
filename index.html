@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>Subway Surf</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #1a1f3a;
+    font-family: 'Trebuchet MS', 'Segoe UI', sans-serif; user-select: none; }
+  #game { position: absolute; inset: 0; }
+  canvas { display: block; }
+
+  .overlay { position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; color: #fff; text-align: center;
+    background: radial-gradient(ellipse at center, rgba(40,50,100,.55), rgba(10,12,30,.92)); z-index: 10; }
+  .hidden { display: none !important; }
+
+  .title { font-size: 78px; font-weight: 900; letter-spacing: 2px;
+    color: #ffd23f; text-shadow: 0 5px 0 #c9961a, 0 8px 16px rgba(0,0,0,.6);
+    transform: rotate(-4deg); }
+  .subtitle { font-size: 26px; color: #6fe3ff; margin-top: 6px; text-shadow: 0 3px 6px #000; }
+
+  .btn { margin-top: 34px; padding: 16px 54px; font-size: 28px; font-weight: 800;
+    color: #1a1f3a; background: linear-gradient(#ffe76b, #ffc01e);
+    border: none; border-radius: 16px; cursor: pointer;
+    box-shadow: 0 6px 0 #b8860b, 0 10px 22px rgba(0,0,0,.5); transition: transform .08s; }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b8860b; }
+
+  .hint { margin-top: 30px; font-size: 17px; line-height: 1.9; color: #cfd8ff; }
+  .hint b { color: #ffd23f; }
+
+  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 5;
+    color: #fff; text-shadow: 0 2px 5px rgba(0,0,0,.85); }
+  #score { position: absolute; top: 18px; left: 24px; font-size: 34px; font-weight: 900; }
+  #coins { position: absolute; top: 18px; right: 24px; font-size: 30px; font-weight: 900;
+    color: #ffd23f; }
+  #coins::before { content: '\25C9 '; }
+  #best { position: absolute; top: 60px; left: 24px; font-size: 18px; color: #9fb0e0; }
+  #boardTimer { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+    font-size: 22px; font-weight: 800; color: #6fe3ff; }
+
+  .go-stat { font-size: 30px; margin: 6px 0; }
+  .go-stat span { color: #ffd23f; font-weight: 900; }
+  #loadbar { width: 320px; height: 14px; border: 2px solid #6fe3ff; border-radius: 8px;
+    margin-top: 24px; overflow: hidden; }
+  #loadfill { height: 100%; width: 0%; background: linear-gradient(90deg,#6fe3ff,#ffd23f);
+    transition: width .2s; }
+</style>
+</head>
+<body>
+<div id="game"></div>
+
+<div id="hud" class="hidden">
+  <div id="score">0 m</div>
+  <div id="best">Рекорд: 0 m</div>
+  <div id="coins">0</div>
+  <div id="boardTimer" class="hidden">Ховерборд: 5.0</div>
+</div>
+
+<div id="loading" class="overlay">
+  <div class="title">SUBWAY SURF</div>
+  <div class="subtitle">Загрузка моделей...</div>
+  <div id="loadbar"><div id="loadfill"></div></div>
+</div>
+
+<div id="menu" class="overlay hidden">
+  <div class="title">SUBWAY SURF</div>
+  <div class="subtitle">3D Endless Runner</div>
+  <button class="btn" id="playBtn">ИГРАТЬ</button>
+  <div class="hint">
+    <b>&#8592; &#8594;</b> или <b>A D</b> — сменить дорожку<br>
+    <b>&#8593;</b> / <b>W</b> / <b>Пробел</b> — прыжок &nbsp;&nbsp; <b>&#8595;</b> / <b>S</b> — перекат<br>
+    Собирай монеты, лови ховерборд, убегай от инспектора!
+  </div>
+</div>
+
+<div id="gameover" class="overlay hidden">
+  <div class="title" style="color:#ff5d5d;text-shadow:0 5px 0 #8a1f1f,0 8px 16px rgba(0,0,0,.6);">ПОЙМАН!</div>
+  <div class="go-stat">Дистанция: <span id="goScore">0</span> м</div>
+  <div class="go-stat">Монеты: <span id="goCoins">0</span></div>
+  <div class="go-stat">Рекорд: <span id="goBest">0</span> м</div>
+  <button class="btn" id="retryBtn">ЕЩЁ РАЗ</button>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./node_modules/three/build/three.module.js",
+    "three/addons/": "./node_modules/three/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
